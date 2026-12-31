@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es" xml:lang="es"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.19">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="description" content="Las imágenes satelitales muestran dónde se concentra la actividad económica. Estimamos el PIB de los 44 municipios con luz nocturna y uso del suelo.">
+
+<title>¿Qué revelan las luces nocturnas sobre la economía de El Salvador? – Carlos Quiteño</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+</style>
+
+
+<link href="../img/icono.svg" rel="icon" type="image/svg+xml">
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-html/tabby.min.js"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/light-border.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-html-640605f58ae58ee79329c070719e555b.min.css" rel="stylesheet" append-hash="true" data-mode="light">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+
+
+<link rel="stylesheet" href="../plantilla/estilo.css">
+</head>
+
+<body>
+
+<a class="saltar" href="#contenido">Ir al contenido</a><header class="cab"><div class="ancho"><a class="marca" href="../index.html">Carlos Quiteño</a><button class="abrir" type="button" aria-expanded="false" aria-controls="menu">Menú</button><nav id="menu"><ul><li><a href="../sobre-mi.html">Sobre mí</a></li><li><a href="../experiencia.html">Experiencia</a></li><li><a href="../publicaciones.html">Publicaciones</a></li><li><a href="../conferencias.html">Conferencias</a></li><li><a href="../docencia.html">Docencia</a></li><li><a href="../blog.html" aria-current="page">Blog</a></li><li><a href="#contacto">Contacto</a></li></ul></nav><a class="idioma" lang="en" hreflang="en" href="../en/blog.html">English</a></div></header><div id="contenido">
+
+
+
+
+<div class="articulo"><p class="cuando">10 de diciembre de 2026</p><h1>¿Qué revelan las luces nocturnas sobre la economía de El Salvador?</h1>
+<article class="cq-ia" id="cq-luces">
+<style>.cq-ia{--azul:#17213a;--gris:#4b5563;--linea:#d9dce3;--oro:#d4af37;--n4:#0b2545;--n3:#2f6aa3;--n2:#5f8fbd;--n1:#8fb0cf;--m:#b4bac5;--no:#d9dce3;max-width:760px;margin:0 auto;color:var(--azul);font-family:'Source Sans 3',Arial,sans-serif;font-size:17px;line-height:1.65;text-align:left}.cq-ia *{box-sizing:border-box}.cq-ia p{margin:0 0 18px;font-size:17px;line-height:1.65}.cq-ia h2{font-family:'Figtree',sans-serif;font-size:26px;line-height:1.25;font-weight:600;letter-spacing:0;margin:44px 0 14px;color:var(--azul)}.cq-ia figure{margin:28px 0 32px;padding:22px 0 0;border-top:3px solid var(--azul)}.cq-ia figcaption{font-weight:600;font-size:17px;line-height:1.4;margin:0}.cq-ia .sub,.cq-ia .fuente{font-size:14px;line-height:1.5;color:var(--gris);margin:4px 0 16px}.cq-ia .fuente{margin:14px 0 0}.cq-ia .m{background:var(--m)}.cq-ia .no{background:var(--no)}.cq-ia ul{list-style:none;margin:0;padding:0}.cq-ia li{margin:0;padding:0;font-size:15px;line-height:1.35}.cq-ia li::before{content:none}.cq-ia .val{font-variant-numeric:tabular-nums;text-align:right}.cq-ia .botones{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}.cq-ia button{min-height:44px;padding:0 16px;border:1px solid var(--azul);border-radius:4px;background:#fff;color:var(--azul);font:600 15px 'Source Sans 3',Arial,sans-serif;cursor:pointer}.cq-ia button[aria-pressed=true]{background:var(--azul);color:#fff}.cq-ia button:focus-visible{outline:3px solid var(--oro);outline-offset:2px}.cq-ia .filas li{display:grid;grid-template-columns:minmax(0,250px) minmax(0,1fr) 64px;gap:14px;align-items:center;padding:7px 0;border-bottom:1px solid var(--linea)}.cq-ia .filas li:hover{background:#f5f6f8}.cq-ia small{display:block;font-size:13px;color:var(--gris);margin-top:2px}.cq-ia .val{font-weight:600}.cq-ia [hidden]{display:none!important}.cq-ia a{color:var(--azul);text-decoration:underline;text-decoration-color:var(--oro);text-underline-offset:3px}.cq-ia .refs p{font-size:15px;line-height:1.55;margin:0 0 12px}.cq-ia .par{display:grid;gap:3px}.cq-ia .par i{display:block;height:11px;min-width:2px;border-radius:0 4px 4px 0}.cq-ia .a{background:#2f6aa3}.cq-ia .g{background:#7d8697}.cq-ia .o{background:#b8862b}.cq-ia .clave{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--gris);margin:0 0 10px}.cq-ia .clave i{display:inline-block;width:14px;height:14px;margin-right:7px;vertical-align:-2px}.cq-ia video{display:block;width:100%;max-width:620px;height:auto;margin:0 auto;background:#0d0d14}.cq-ia svg{display:block;width:100%;height:auto;overflow:visible}.cq-ia table{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}.cq-ia th,.cq-ia td{text-align:right;padding:7px 6px;border-bottom:1px solid var(--linea)}.cq-ia th:first-child,.cq-ia td:first-child{text-align:left}.cq-ia summary{cursor:pointer;font-weight:600;font-size:15px;padding:12px 0}.cq-ia .lectura{font-size:15px;min-height:26px;margin:6px 0 0}.cq-ia figcaption+.botones{margin-top:14px}.cq-ia .mapa path{stroke:#fff;stroke-width:1.2;stroke-linejoin:round}.cq-ia .mapa .on{stroke:#b8862b;stroke-width:3}.cq-ia .mapa .ag{fill:#fff;stroke:#c3c8d1;stroke-width:.8;pointer-events:none}@media(max-width:600px){.cq-ia h2{font-size:23px}.cq-ia .filas li{grid-template-columns:minmax(0,1fr) 64px;gap:6px 12px}.cq-ia .nom{grid-column:1/-1}}@media(max-width:600px){.cq-ia svg text{font-size:27px}.cq-ia svg .fin{display:none}.cq-ia svg{padding:4px 0}}</style>
+<p>Por Carlos Quiteño.</p>
+<p>Los satélites registran cada noche la luz que emiten las ciudades, las carreteras y las zonas industriales. Como la actividad económica suele necesitar iluminación, estas imágenes ayudan a ver dónde se concentra, sobre todo en territorios sin cifras oficiales de producción. Estoy probando qué tan útiles son para El Salvador. Estos son los primeros resultados.</p>
+<figure><figcaption>El Salvador de noche, 2012 a 2025</figcaption><p class="sub">Dura 25 segundos. Al final compara 2012 con 2025.</p>
+<video controls="" playsinline="" preload="metadata" poster="../img/el-salvador-de-noche-portada-video.jpg" aria-label="Video: mapa de las luces nocturnas de El Salvador entre 2012 y 2025"><source src="../archivos/el-salvador-de-noche-2012-2025.mp4" type="video/mp4"></video>
+<p class="fuente">Fuente: Earth Observation Group, Payne Institute, VIIRS VNL v2.1 y v2.2. Parte del aumento visible desde 2017 se debe a un cambio de calibración del sensor, no a más luz en el terreno.</p></figure>
+<h2>San Salvador y La Libertad concentran cerca de la mitad de la luz</h2>
+<p>En 2022 los dos departamentos sumaban entre 47% y 54% de la luz nocturna del país, según la fuente satelital, con 38.5% de la población. En el otro extremo están Ahuachapán, Cabañas y Morazán, cuyo peso en la luz es bastante menor que su peso en la población.</p>
+<figure><figcaption>Participación de cada departamento en la luz y en la población, 2022</figcaption><p class="sub">Porcentaje del total nacional. La cifra de la derecha es la participación en la luz.</p>
+<div class="botones" role="group" aria-label="Elegir fuente satelital" hidden=""><button type="button" data-grupo="eog" aria-pressed="true">EOG, corregida</button><button type="button" data-grupo="bm" aria-pressed="false">NASA Black Marble</button></div>
+<p class="clave"><span><i class="o"></i>Luz nocturna</span><span><i class="g"></i>Población</span></p>
+<ul class="filas" data-lista="eog"><li><span class="nom">San Salvador<small>25.9% de la población</small></span><span class="par"><i class="o" style="width:81.7%"></i><i class="g" style="width:72.0%"></i></span><span class="val">29.4%</span></li>
+<li><span class="nom">La Libertad<small>12.6% de la población</small></span><span class="par"><i class="o" style="width:47.8%"></i><i class="g" style="width:35.0%"></i></span><span class="val">17.2%</span></li>
+<li><span class="nom">Santa Ana<small>9.3% de la población</small></span><span class="par"><i class="o" style="width:26.4%"></i><i class="g" style="width:25.9%"></i></span><span class="val">9.5%</span></li>
+<li><span class="nom">Sonsonate<small>8.0% de la población</small></span><span class="par"><i class="o" style="width:21.2%"></i><i class="g" style="width:22.3%"></i></span><span class="val">7.6%</span></li>
+<li><span class="nom">San Miguel<small>7.3% de la población</small></span><span class="par"><i class="o" style="width:18.2%"></i><i class="g" style="width:20.1%"></i></span><span class="val">6.6%</span></li>
+<li><span class="nom">Ahuachapán<small>5.9% de la población</small></span><span class="par"><i class="o" style="width:8.4%"></i><i class="g" style="width:16.3%"></i></span><span class="val">3.0%</span></li>
+<li><span class="nom">Usulután<small>5.8% de la población</small></span><span class="par"><i class="o" style="width:11.3%"></i><i class="g" style="width:16.1%"></i></span><span class="val">4.1%</span></li>
+<li><span class="nom">La Paz<small>5.8% de la población</small></span><span class="par"><i class="o" style="width:20.2%"></i><i class="g" style="width:16.0%"></i></span><span class="val">7.3%</span></li>
+<li><span class="nom">Cuscatlán<small>4.5% de la población</small></span><span class="par"><i class="o" style="width:8.4%"></i><i class="g" style="width:12.4%"></i></span><span class="val">3.0%</span></li>
+<li><span class="nom">La Unión<small>3.5% de la población</small></span><span class="par"><i class="o" style="width:9.9%"></i><i class="g" style="width:9.6%"></i></span><span class="val">3.5%</span></li>
+<li><span class="nom">Chalatenango<small>3.3% de la población</small></span><span class="par"><i class="o" style="width:7.1%"></i><i class="g" style="width:9.2%"></i></span><span class="val">2.6%</span></li>
+<li><span class="nom">Morazán<small>2.9% de la población</small></span><span class="par"><i class="o" style="width:4.7%"></i><i class="g" style="width:8.2%"></i></span><span class="val">1.7%</span></li>
+<li><span class="nom">San Vicente<small>2.8% de la población</small></span><span class="par"><i class="o" style="width:8.6%"></i><i class="g" style="width:7.7%"></i></span><span class="val">3.1%</span></li>
+<li><span class="nom">Cabañas<small>2.5% de la población</small></span><span class="par"><i class="o" style="width:4.1%"></i><i class="g" style="width:6.9%"></i></span><span class="val">1.5%</span></li></ul><ul class="filas" data-lista="bm"><li><span class="nom">San Salvador<small>25.9% de la población</small></span><span class="par"><i class="o" style="width:96.7%"></i><i class="g" style="width:72.0%"></i></span><span class="val">34.8%</span></li>
+<li><span class="nom">La Libertad<small>12.6% de la población</small></span><span class="par"><i class="o" style="width:53.9%"></i><i class="g" style="width:35.0%"></i></span><span class="val">19.4%</span></li>
+<li><span class="nom">Santa Ana<small>9.3% de la población</small></span><span class="par"><i class="o" style="width:26.8%"></i><i class="g" style="width:25.9%"></i></span><span class="val">9.6%</span></li>
+<li><span class="nom">Sonsonate<small>8.0% de la población</small></span><span class="par"><i class="o" style="width:17.1%"></i><i class="g" style="width:22.3%"></i></span><span class="val">6.2%</span></li>
+<li><span class="nom">San Miguel<small>7.3% de la población</small></span><span class="par"><i class="o" style="width:19.5%"></i><i class="g" style="width:20.1%"></i></span><span class="val">7.0%</span></li>
+<li><span class="nom">Ahuachapán<small>5.9% de la población</small></span><span class="par"><i class="o" style="width:5.9%"></i><i class="g" style="width:16.3%"></i></span><span class="val">2.1%</span></li>
+<li><span class="nom">Usulután<small>5.8% de la población</small></span><span class="par"><i class="o" style="width:8.7%"></i><i class="g" style="width:16.1%"></i></span><span class="val">3.1%</span></li>
+<li><span class="nom">La Paz<small>5.8% de la población</small></span><span class="par"><i class="o" style="width:18.0%"></i><i class="g" style="width:16.0%"></i></span><span class="val">6.5%</span></li>
+<li><span class="nom">Cuscatlán<small>4.5% de la población</small></span><span class="par"><i class="o" style="width:8.1%"></i><i class="g" style="width:12.4%"></i></span><span class="val">2.9%</span></li>
+<li><span class="nom">La Unión<small>3.5% de la población</small></span><span class="par"><i class="o" style="width:6.5%"></i><i class="g" style="width:9.6%"></i></span><span class="val">2.3%</span></li>
+<li><span class="nom">Chalatenango<small>3.3% de la población</small></span><span class="par"><i class="o" style="width:3.4%"></i><i class="g" style="width:9.2%"></i></span><span class="val">1.2%</span></li>
+<li><span class="nom">Morazán<small>2.9% de la población</small></span><span class="par"><i class="o" style="width:3.5%"></i><i class="g" style="width:8.2%"></i></span><span class="val">1.3%</span></li>
+<li><span class="nom">San Vicente<small>2.8% de la población</small></span><span class="par"><i class="o" style="width:6.1%"></i><i class="g" style="width:7.7%"></i></span><span class="val">2.2%</span></li>
+<li><span class="nom">Cabañas<small>2.5% de la población</small></span><span class="par"><i class="o" style="width:3.5%"></i><i class="g" style="width:6.9%"></i></span><span class="val">1.3%</span></li></ul>
+<p class="fuente">Fuente: cálculos propios con NASA Black Marble (píxeles de 1 nW o más), EOG VIIRS VNL v2.2 con ajuste de calibración y población de GHSL para 2020.</p></figure>
+<h2>Cinco municipios concentran entre 35% y 44% del PIB estimado</h2>
+<p>No existen estimaciones oficiales del PIB por municipio ni departamento. Para aproximarlas repartimos el PIB nacional de 2022, de 31,870 millones de dólares. La agricultura, ganadería y pesca, que aporta 5.3% del valor agregado, se distribuye según el suelo agropecuario de cada municipio. El resto se distribuye según su luz nocturna.</p>
+<p>San Salvador Centro, San Salvador Este, San Miguel Centro, La Libertad Este y Santa Ana Centro encabezan la lista con las dos fuentes satelitales. Reúnen 30% de la población. En el otro extremo, Chalatenango Norte y Morazán Norte no llegan a 0.5% del PIB cada uno.</p>
+<figure><figcaption>PIB estimado por municipio, 2022</figcaption><p class="sub">Millones de dólares corrientes. Pasa el cursor o toca un municipio para ver su cifra.</p>
+<div class="botones" role="group" aria-label="Elegir fuente satelital del mapa" hidden=""><button type="button" data-grupo="m0" aria-pressed="true">EOG, corregida</button><button type="button" data-grupo="m1" aria-pressed="false">NASA Black Marble</button></div>
+<p class="clave"><span><i style="background:#dce7f2"></i>Menos de 300</span><span><i style="background:#a9c4de"></i>300 a 599</span><span><i style="background:#6b98c4"></i>600 a 999</span><span><i style="background:#2f6aa3"></i>1,000 a 1,999</span><span><i style="background:#17213a"></i>2,000 o más</span></p>
+<svg class="mapa" viewbox="0 0 760 420" role="img" aria-label="Mapa del PIB estimado por municipio en 2022. Los valores están en la tabla." data-m="[[&quot;San Salvador Centro&quot;,&quot;San Salvador&quot;,4500,5800,14.1,18.2],[&quot;San Salvador Este&quot;,&quot;San Salvador&quot;,2340,2780,7.3,8.7],[&quot;San Miguel Centro&quot;,&quot;San Miguel&quot;,1610,1920,5.1,6],[&quot;La Libertad Este&quot;,&quot;La Libertad&quot;,1380,1860,4.3,5.8],[&quot;Santa Ana Centro&quot;,&quot;Santa Ana&quot;,1260,1550,4,4.8],[&quot;La Libertad Centro&quot;,&quot;La Libertad&quot;,1230,1150,3.9,3.6],[&quot;La Paz Oeste&quot;,&quot;La Paz&quot;,1080,1060,3.4,3.3],[&quot;San Salvador Oeste&quot;,&quot;San Salvador&quot;,890,1010,2.8,3.2],[&quot;La Libertad Sur&quot;,&quot;La Libertad&quot;,880,1140,2.8,3.6],[&quot;La Libertad Oeste&quot;,&quot;La Libertad&quot;,850,970,2.7,3.1],[&quot;San Salvador Sur&quot;,&quot;San Salvador&quot;,800,720,2.5,2.2],[&quot;Santa Ana Norte&quot;,&quot;Santa Ana&quot;,720,710,2.3,2.2],[&quot;La Paz Centro&quot;,&quot;La Paz&quot;,700,520,2.2,1.6],[&quot;Sonsonate Oeste&quot;,&quot;Sonsonate&quot;,700,640,2.2,2],[&quot;Sonsonate Centro&quot;,&quot;Sonsonate&quot;,680,630,2.1,2],[&quot;Sonsonate Este&quot;,&quot;Sonsonate&quot;,670,440,2.1,1.4],[&quot;Santa Ana Oeste&quot;,&quot;Santa Ana&quot;,670,530,2.1,1.6],[&quot;San Vicente Sur&quot;,&quot;San Vicente&quot;,660,520,2.1,1.6],[&quot;La Unión Norte&quot;,&quot;La Unión&quot;,640,460,2,1.4],[&quot;Usulután Este&quot;,&quot;Usulután&quot;,600,530,1.9,1.6],[&quot;Cuscatlán Sur&quot;,&quot;Cuscatlán&quot;,590,690,1.8,2.1],[&quot;La Unión Sur&quot;,&quot;La Unión&quot;,580,400,1.8,1.2],[&quot;La Paz Este&quot;,&quot;La Paz&quot;,550,520,1.7,1.6],[&quot;La Libertad Norte&quot;,&quot;La Libertad&quot;,520,480,1.6,1.5],[&quot;Ahuachapán Centro&quot;,&quot;Ahuachapán&quot;,470,400,1.5,1.2],[&quot;Usulután Norte&quot;,&quot;Usulután&quot;,440,300,1.4,1],[&quot;Morazán Sur&quot;,&quot;Morazán&quot;,440,370,1.4,1.2],[&quot;La Libertad Costa&quot;,&quot;La Libertad&quot;,420,350,1.3,1.1],[&quot;Chalatenango Centro&quot;,&quot;Chalatenango&quot;,420,240,1.3,0.7],[&quot;Chalatenango Sur&quot;,&quot;Chalatenango&quot;,410,230,1.3,0.7],[&quot;San Vicente Norte&quot;,&quot;San Vicente&quot;,400,270,1.3,0.9],[&quot;San Salvador Norte&quot;,&quot;San Salvador&quot;,380,240,1.2,0.8],[&quot;Cuscatlán Norte&quot;,&quot;Cuscatlán&quot;,380,260,1.2,0.8],[&quot;Usulután Oeste&quot;,&quot;Usulután&quot;,360,290,1.1,0.9],[&quot;Santa Ana Este&quot;,&quot;Santa Ana&quot;,360,280,1.1,0.9],[&quot;Sonsonate Norte&quot;,&quot;Sonsonate&quot;,350,250,1.1,0.8],[&quot;San Miguel Oeste&quot;,&quot;San Miguel&quot;,320,230,1,0.7],[&quot;Cabañas Oeste&quot;,&quot;Cabañas&quot;,300,290,0.9,0.9],[&quot;Ahuachapán Sur&quot;,&quot;Ahuachapán&quot;,270,120,0.9,0.4],[&quot;Ahuachapán Norte&quot;,&quot;Ahuachapán&quot;,260,220,0.8,0.7],[&quot;San Miguel Norte&quot;,&quot;San Miguel&quot;,250,190,0.8,0.6],[&quot;Cabañas Este&quot;,&quot;Cabañas&quot;,250,200,0.8,0.6],[&quot;Morazán Norte&quot;,&quot;Morazán&quot;,150,90,0.5,0.3],[&quot;Chalatenango Norte&quot;,&quot;Chalatenango&quot;,100,60,0.3,0.2]]"><path data-i="0" fill="#17213a" d="M300 247l-8 4 0 11-12-7-10-17-4 0 4-11 28-12 4-5 4 1 3 10-3 15-8 6z"></path><path data-i="1" fill="#17213a" d="M304 199l3-2 7-2 6 13 9 4 10 15 4 15-4 9-18-3-14 5-7-6-2-5 8-6 3-15-3-10-4-1z"></path><path data-i="2" fill="#2f6aa3" d="M630 410l-9 1-10-14-22-8 11-12-9-2-4-7-11-4 8-11-5-13-12-6 1-10 8-1-10-22 1-10-7-10 5-3 10 1 7-4 9 2 5-7 10 2 10-2 1 12 10 11 25-7 1 17-8 13 0 16 8 5-8 12 6 7-5 8 2 5-1 17-12 0 1 6z"></path><path data-i="3" fill="#2f6aa3" d="M284 303l-10 1 0-7-8 3-12-9 1-16 10-11 0-11 5-7-4-8 4 0 10 17-4 7 6 1-3 13 3 8-3 8z"></path><path data-i="4" fill="#2f6aa3" d="M155 191l6-40-4-2 5-13-2-3 15-15 3-9-2-6 9 1 2 6-5 10 4 6 24 1 2-5 7 1 0 11 6 4 9-1-5 13-10 1-6-6-10 5-13 11-3 17-6 1-2 19-12 1-4 5-13-3z"></path><path data-i="5" fill="#2f6aa3" d="M214 220l-6-5 3-10 1-33 19-12 12-4 12 4 0 15-10 2 2 15 3 4 13 33-15-7 0 4-19-2-2-5-6 4-1-11z"></path><path data-i="6" fill="#2f6aa3" d="M345 353l-12-5-34-20 6-14-4-7 8-16 0-8-7-13 13-1 24-18-2 16 3 6-7 3 1 7 21 11-1 6-13-1 1 28 11 3z"></path><path data-i="7" fill="#6b98c4" d="M263 229l7-6 0-18 7-16 2-18 5 1 7 7 4 15 9 5-2 11-4 5-28 12z"></path><path data-i="8" fill="#6b98c4" d="M254 291l-15 2-5-4-10-32 5 0 24-16 4-9 6-3 7-2-4 11 4 8-5 7 0 11-10 11z"></path><path data-i="9" fill="#6b98c4" d="M224 257l-7-1-6 7-1-6-10-5-10 6-1-20 9-1 5-12 11 1 0-6 6-8 1 11 6-4 2 5 19 2 0-4 15 7-6 3-4 9-24 16z"></path><path data-i="10" fill="#6b98c4" d="M339 251l-24 18-13 1 7 13 0 8-8 16-9 3-8-7-5-11 3-8-3-8 3-13-6-1 4-7 12 7 0-11 8-4 7 6 14-5z"></path><path data-i="11" fill="#6b98c4" d="M192 69l-8-9 0-10-3-4-10 1 1-11 7-3-5-7 2-12 10 0 4 12 6-10 12-6 11 6 14-12 10 9 14 10 7 12 12 9-8 23-14 5 1 12-3 7-14 2-2 6-12 7 4 9-9 8-7-1-2 5-24-1-4-6 5-10-2-6-9-1 2 6-9 2 2-12 22-10 0-16z"></path><path data-i="12" fill="#6b98c4" d="M394 377l-33-17-16-7 8-23-11-3-1-28 13 1 1-6-21-11-1-7 7-3-3-6 2-16 18 2 12 8 2-7 10-2 4 5-1 16 0 6-10 14-6 36 8 6-3 12 5 3 13-2 5 10 2 10-5 3 8 6z"></path><path data-i="13" fill="#6b98c4" d="M103 294l-6-3-4-18-3-4-35-20 10-11 8-4 4 6 12 6 9-3 7 7 3 10 6-3-9 24z"></path><path data-i="14" fill="#6b98c4" d="M145 293l-30 0-12 1 2-13 9-24-6 3-3-10-7-7 1-12 8-8 10 4 14-2 3-12-3 20 7 3-6 9 22 2 3 6-9 5-12 2 5 4-2 9 4 8 6 2z"></path><path data-i="15" fill="#6b98c4" d="M156 296l-11-3 4-10-6-2-4-8 2-9-5-4 12-2 9-5-3-6-22-2 6-9-7-3 3-20 6-8 10-4 13 3 4-5 12-1 7 7 15 4 7 6 6 5 0 6-11-1-5 12-9 1 1 20-9 15z"></path><path data-i="16" fill="#6b98c4" d="M125 134l-3-5 7-22 18-21 11-6 11 1 22-6 1-6 1 4 0 16-22 10-2 12 9-2-3 9-15 15 2 3-5 13 4 2-6 40-16-16-10 0 0-9 8-13-1-10-7-2z"></path><path data-i="17" fill="#6b98c4" d="M408 384l-14-7 7 0 6-12 7-4-3-10 5-2 2-12-12-14-2-13 4-15-10-19-14-3 1-16-4-5 11-7 5 5 15 0 1 5 39 13 2-5 8 3 15-2 7 8-7 6-13 3-5 8-6 4 0 5-4 21-10 13-5 12 2 10-14 16-15 9z"></path><path data-i="18" fill="#6b98c4" d="M679 183l12-4 12 3 9-7 9-1 0 9 17 12 0 7 9 4 2 10-8 15 0 8-6 8 1 14-7 22-3 1 1 19 18 2 0 19-20 5-6 10-13-7 3-7 13-5-5-7-14 1-9-13-13-2-11 4 0-12-7-14 4-1 10-21-3-5 2-18-11 1 3-7 12-14-4-14 5-6z"></path><path data-i="19" fill="#6b98c4" d="M621 411l-24 0-3 2-50-4-22 2-4-9 2-8-6 1-5-5-11 0 4-9 1-12-4-1 3-10-5 0 4-9-17-2 11-21-4-6 14-5 19 2 3-3 9 8 7 7-3 15 11 7-1 6 12 0 7 12-9 5 0 11 12-3-4-5 8-13 11 4 4 7 9 2-11 12 22 8z"></path><path data-i="20" fill="#a9c4de" d="M392 245l-11 7-10 2-2 7-12-8-18-2 13-12 7-23-13-14 5-16 4 2 23 17-2 8 17 7 1 10z"></path><path data-i="21" fill="#a9c4de" d="M706 332l-3 0-5 14 2 6 14 7 12 12-6 9-11 10-22 10-1 10 4 5-60-5 6-18-1-6 12 0 1-17-2-5 5-8-6-7 8-12-8-5 0-16 8-13-1-17 6-2 5-7 7 14 0 12 11-4 13 2 9 13 14-1 5 7-13 5zM733 387l3 6-5 4-5-8zM738 365l-8 7 0-7zM750 397l4 14-10 1 0-15z"></path><path data-i="22" fill="#a9c4de" d="M384 273l14 3 10 19-4 15 2 13 12 14-2 12-5 2 3 10-7 4-6 12-8-6 5-3-2-10-5-10-13 2-5-3 3-12-8-6 6-36 10-14z"></path><path data-i="23" fill="#a9c4de" d="M234 137l7-7 16-4 2 6 11 1-5 4-3 11 11 10-3 2 13 4 1 8-5-1-2 18-7 16 0 18-7 6-13-33-3-4-2-15 10-2 0-15-12-4-12 4-2-10z"></path><path data-i="24" fill="#a9c4de" d="M32 175l4-12 19-10 16-13 6-10 10 0 12 0 4 3 6 23 5 5 7 15-12 3 4 5-5 22-9-2-5 5-3-8-21 0-9 14-4-3 7-17-3-3-18-6 3-6z"></path><path data-i="25" fill="#a9c4de" d="M507 242l16 4 7 9 12 1-1 8 4 11-5 2 5 30-9 8 0 7-9-8-3 3-19-2-14 5-4-7-16-5-18-10 0-5 6-4 5-8 13-3 7-6 5-10 9-8 9-3z"></path><path data-i="26" fill="#a9c4de" d="M596 270l-7-5-5-12-7-3 0-15 14-6-17-26 11-6 7-3 5 4 20 3 3 7 7 3 1 15 19 5 9-5 9 7 11-1-2 18 3 5-10 21-4 1-5 7-6 2-25 7-10-11-1-12-10 2z"></path><path data-i="27" fill="#a9c4de" d="M299 328l-36-17-14-1-21-5-23-2-18 2-31-9 25-23 9-15 10-6 10 5 1 6 6-7 7 1 10 32 5 4 15-2 12 9 8-3 0 7 10-1 8 7 9-3 4 7z"></path><path data-i="28" fill="#a9c4de" d="M331 41l11 1 4 6-1 14 10 3 11 17-8 7-3 11 4 12-15 14-5 12-9-8-9 0-7-6-5 2-9 7-7-6-8 6-11-3-4 3-11-1-2-6-16 4-7 7-9 1-6-4 0-11 9-8-4-9 12-7 2-6 14-2 3-7-1-12 14-5 6 0 7-6 13 5 17-4 21-14z"></path><path data-i="29" fill="#a9c4de" d="M366 82l16 0 8 7 15 25 9-3 8 4 12-6 0 21 16 7-1 7-13 5-13 2-4 5-9 2-7 5-8-2-9 7-10-5-8 3-21-7-1-11-7-10 5-12 15-14-4-12 3-11z"></path><path data-i="30" fill="#a9c4de" d="M428 210l13 5 15-3 5 5 12 4 4 8 20 0 10 13 0 9-9 3-9 8-5 10-7-8-15 2-8-3-2 5-39-13-1-5-15 0-5-5 2-15-1-10 10-3 8 2z"></path><path data-i="31" fill="#a9c4de" d="M270 133l4-3 11 3 8-6 7 6 9-7-4 8 1 14-6 13 7 13 7 6-11 9 4 8-3 2-9-5-4-15-7-7-1-8-13-4 3-2-11-10 3-11z"></path><path data-i="32" fill="#a9c4de" d="M309 126l5-2 7 6 9 0 9 8 7 10 1 11 21 7-11 11-2 11-4-2-5 16 13 14-7 23-13 12 4-9-4-15-10-15-9-4-6-13-7 2-4-8 11-9-7-6-7-13 6-13-1-14z"></path><path data-i="33" fill="#a9c4de" d="M522 411l-11 0-34-11-54-10-15-6-1-5 15-9 14-16-2-10 5-12 10-13 4-21 18 10 16 5 4 7 4 6-11 21 17 2-4 9 5 0-3 10 4 1-1 12-4 9 11 0 5 5 6-1-2 8z"></path><path data-i="34" fill="#a9c4de" d="M208 215l-7-6-15-4-7-7 2-19 6-1 3-17 13-11 10-5 6 6 10-1 2 10-19 12-1 33z"></path><path data-i="35" fill="#a9c4de" d="M108 206l5-22-4-5 12-3 8-1 10 0 16 16-5 10-10 4-6 8-3 12-14 2-10-4z"></path><path data-i="36" fill="#a9c4de" d="M542 256l17 6 5 9-4 10 7 10-1 10 10 22-8 1-1 10 12 6 5 13-8 11-8 13 4 5-12 3 0-11 9-5-7-12-12 0 1-6-11-7 3-15-7-7 0-7 9-8-5-30 5-2-4-11z"></path><path data-i="37" fill="#a9c4de" d="M368 166l8-3 10 5 9-7 8 2 7-5 3 10 13 3 7 13-4 3-1 23-17 9-8-2-10 3-17-7 2-8-23-17 2-11z"></path><path data-i="38" fill="#dce7f2" d="M55 249l-51-25 7 1 3-5-8-10 4-7-2-8 10-13 14-7 14 5-3 6 18 6 3 3-7 17 4 3 9-14 21 0 3 8 5-5 9 2-1 17-8 8-1 12-9 3-12-6-4-6-8 4z"></path><path data-i="39" fill="#dce7f2" d="M87 130l1-4 12-2 13 10 12 1 0-1 4 7 7 2 1 10-8 13 0 9-8 1-7-15-5-5-6-23-4-3z"></path><path data-i="40" fill="#dce7f2" d="M508 192l8 4 8-4 3-6 17-2 4 5 5-8 9 2 9-8 8-1 1 18 5 5-11 6 17 26-14 6 0 15 7 3 5 12 7 5-5 7-9-2-7 4-10-1-5 3 4-10-5-9-17-6-12-1-7-9-16-4-10-13-1-8 7-6-3-4 6-7z"></path><path data-i="41" fill="#dce7f2" d="M449 144l18-3 10 4 8 10 12-2 9 5-2 19 4 15-2 12-6 7 3 4-7 6 1 8-20 0-4-8-12-4-5-5-15 3-13-5 1-23 4-3-7-13-13-3-3-10 9-2 4-5 13-2z"></path><path data-i="42" fill="#dce7f2" d="M579 174l0-6 11 0 2-5-6-13 13 0 10 4 17-6 11 3 3 16 15 17 0 5 9-5 15-1 2 9-5 6 4 14-12 14-3 7-9-7-9 5-19-5-1-15-7-3-3-7-20-3-5-4-7 3-5-5z"></path><path data-i="43" fill="#dce7f2" d="M243 13l12 5 7-4 6 5 19 5 1 5 19 6 15-16 5 7-1 10 5 5 1 7-21 14-17 4-13-5-7 6-6 0 8-23-12-9-7-12z"></path><path class="ag" d="M184 179l7 9-4 6-7 3-4-6 4-10zM189 52l6 1 3 8 6 6-5 4-8 4 1-7-8-8 3-8zM381 370l-6-5-5-5-10-2-6-3 6 1 7 4-1-6 6 4 3-6-2 8 6 3 8 2 5 3 6-3-4 6 6 6 2-6-1 6-6-4-6 1-8-4zM489 403l23 6 8 0-5-4-6 3-4-6-7-1-5-4-8-1-10-4-7-2 8 2 10 2-3-6-4-6-9 0-6 1-4 4-8 0-7-2-7-2-1-7 7 5 8-1 8-1-4-5 9 0-4-7 5 4 6 3 8 3 9 1 5 6 6 1 7 0 6-5 6 8 4 6 9 1-7 3 7 3-8-3-4 7 7 5-16 0-22-7zM545 409l-6-3-6 3 8-4 6-2-5-4-7-1 7-2 3 5 6 2-1-9 6 5 3 8-6-2 11 4 16 2-21-2-14 0zM352 238l2 9-7 3 2 8-7 2-10-1-7 2-2-7 1-12 7-3 6 1 6 2 9-4zM399 165l-8 2-6 1 6-1 4-4 8-1 6-6 7-1 2-5-3-7 5 4 5 4-5 4-6 2-6 2-9 6zM316 124l-6 2 4-4-1-7 3 5 4 5 4-5 5 4 5-4 7 4 6 5 3 5-4 5 1 6 1 9 4 6 7 2 7 2-1-8 2 8 6-2 5-4 4 7-8-1-4 6-5-5-5 4-6-5 5 8-6-3-4-5-7-5 0-9-6 0 4-7-7-4-3-6-9 2-6-2 2-7zM502 244l-1-8-6-2 1-7-6 2 6-3 6-12 4-10 1-7 0 7-6 6 0 6-4 6 1 6 2 8 8 2 5-5-3 6 4 4-5 4-4 5-7 4-8 6 5-6 4-5 4-7zM650 366l-4 6-11-2-7-3 9-5 6-2 6 4z"></path></svg><p class="lectura lectura-mapa" aria-live="polite"></p>
+<details><summary>Ver los 44 municipios en tabla</summary>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th" scope="col">Municipio</th>
+<th data-quarto-table-cell-role="th" scope="col">EOG, corregida</th>
+<th data-quarto-table-cell-role="th" scope="col">Black Marble</th>
+</tr>
+</thead>
+<tbody id="qm">
+</tbody>
+</table>
+</details>
+<p class="fuente">Fuente: estimación propia con PIB y cuentas nacionales del Banco Central de Reserva, EOG VIIRS VNL v2.2, NASA Black Marble, suelo agropecuario de ESA WorldCover 2021 y límites municipales del CNR. Cifras redondeadas a la decena. No son datos oficiales.</p></figure>
+<p>El ajuste por uso del suelo mueve poco el resultado: cerca de un punto porcentual por municipio como máximo. Aun así, corrige hacia arriba a los municipios más agrícolas, como San Miguel Norte y Cabañas Este. La fuente satelital importa más: San Salvador Centro pasa de 14% a 18% del PIB según cuál se use.</p>
+<h2>La luz sirve para comparar territorios, no para medir el crecimiento</h2>
+<p>Entre 2012 y 2019 la luz nocturna y la actividad económica crecieron casi lo mismo. Después se separan. En 2020 la actividad cayó 7.9% y la luz no lo registró. En 2022 y 2023 la luz aumentó más de 15% cada año, mientras que la economía creció cerca de 3%.</p>
+<p>Ese salto también aparece en países vecinos y se concentra en zonas muy tenues, lo que apunta a la medición más que a la economía. Todavía no hemos confirmado su causa.</p>
+<figure><figcaption>Luz nocturna y actividad económica</figcaption><p class="sub">Índice, promedio de 2012 a 2014 = 100. Pasa el cursor o toca el gráfico para ver cada año.</p>
+<p class="clave"><span><i class="o"></i>Luz nocturna</span><span><i class="a"></i>Actividad económica (IVAE)</span></p>
+<svg viewbox="0 0 760 336" role="img" tabindex="0" aria-label="Índices de luz nocturna y actividad económica, 2012 a 2025. Van juntos hasta 2019 y se separan después." data-serie="[[2012,98.41,98.15],[2013,100.06,103.26],[2014,101.54,98.59],[2015,103.69,103.22],[2016,106.63,103.14],[2017,108.78,106.35],[2018,111.39,111.91],[2019,114.21,113.81],[2020,105.16,116.26],[2021,115.97,126.02],[2022,120.1,147.06],[2023,123.59,169.38],[2024,126.24,174.71],[2025,130.78,182.35]]" style="touch-action:pan-y">
+<line x1="44" x2="684" y1="272" y2="272" stroke="#e3e6eb"></line><text x="36" y="277" text-anchor="end" font-size="15" fill="#4b5563">100</text><line x1="44" x2="684" y1="216" y2="216" stroke="#e3e6eb"></line><text x="36" y="221" text-anchor="end" font-size="15" fill="#4b5563">120</text><line x1="44" x2="684" y1="160" y2="160" stroke="#e3e6eb"></line><text x="36" y="165" text-anchor="end" font-size="15" fill="#4b5563">140</text><line x1="44" x2="684" y1="104" y2="104" stroke="#e3e6eb"></line><text x="36" y="109" text-anchor="end" font-size="15" fill="#4b5563">160</text><line x1="44" x2="684" y1="48" y2="48" stroke="#e3e6eb"></line><text x="36" y="53" text-anchor="end" font-size="15" fill="#4b5563">180</text>
+<text x="93.23076923076923" y="328" text-anchor="middle" font-size="15" fill="#4b5563">2013</text><text x="240.92307692307693" y="328" text-anchor="middle" font-size="15" fill="#4b5563">2016</text><text x="388.61538461538464" y="328" text-anchor="middle" font-size="15" fill="#4b5563">2019</text><text x="536.3076923076924" y="328" text-anchor="middle" font-size="15" fill="#4b5563">2022</text><text x="684" y="328" text-anchor="middle" font-size="15" fill="#4b5563">2025</text>
+<line class="guia" y1="20" y2="300" stroke="#8a92a3" style="display:none"></line>
+<path d="M44.0 276.5L93.2 271.8L142.5 267.7L191.7 261.7L240.9 253.4L290.2 247.4L339.4 240.1L388.6 232.2L437.8 257.6L487.1 227.3L536.3 215.7L585.5 205.9L634.8 198.5L684.0 185.8" fill="none" stroke="#2f6aa3" stroke-width="2.5" stroke-linejoin="round"></path><path d="M44.0 277.2L93.2 262.9L142.5 275.9L191.7 263.0L240.9 263.2L290.2 254.2L339.4 238.7L388.6 233.3L437.8 226.5L487.1 199.1L536.3 140.2L585.5 77.7L634.8 62.8L684.0 41.4" fill="none" stroke="#b8862b" stroke-width="2.5" stroke-linejoin="round"></path>
+<circle cx="684" cy="185.816" r="5" fill="#2f6aa3"></circle><circle cx="684" cy="41.420000000000016" r="5" fill="#b8862b"></circle><text x="694" y="190.816" font-size="15" class="fin" font-weight="600" fill="#17213a">Actividad</text><text x="694" y="46.420000000000016" font-size="15" class="fin" font-weight="600" fill="#17213a">Luz</text></svg><p class="lectura" aria-live="polite"></p>
+<details><summary>Ver los datos en tabla</summary>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th" scope="col">Año</th>
+<th data-quarto-table-cell-role="th" scope="col">Luz nocturna</th>
+<th data-quarto-table-cell-role="th" scope="col">Actividad económica</th>
+</tr>
+</thead>
+<tbody id="qs">
+</tbody>
+</table>
+</details>
+<p class="fuente">Fuente: cálculos propios con NASA Black Marble VNP46A4 (vista casi vertical) e IVAE del Banco Central de Reserva.</p></figure>
+<h2>Para qué puede servir</h2>
+<p>Bien usada, la luz nocturna permite comparar el peso económico de los territorios, estudiar la desigualdad entre ellos y observar los cambios alrededor de un proyecto concreto. No sustituye a las cuentas nacionales: capta poco la agricultura y no registra las actividades que no se iluminan.</p>
+<div class="refs"><h2>Método y referencias</h2>
+<p>Son resultados preliminares. El PIB municipal es una aproximación: la luz no capta bien las sedes de empresas ni la administración pública, y el suelo agropecuario (cultivos y pastizales) no distingue rendimientos. La población es una estimación modelada y no un conteo censal.</p>
+<p>Elvidge, C. D. et al. (2021). Annual time series of global VIIRS nighttime lights derived from monthly averages: 2012 to 2019. Remote Sensing, 13(5), 922.</p>
+<p>NASA. Black Marble, producto anual VNP46A4, Colección 2.</p>
+<p>Zanaga, D. et al. (2022). ESA WorldCover 10 m 2021 v200. <a href="https://doi.org/10.5281/zenodo.7254221">doi.org/10.5281/zenodo.7254221</a></p>
+<p>Comisión Europea, Centro Común de Investigación. Global Human Settlement Layer, GHS-POP R2023A.</p></div>
+<script>(function(){var r=document.getElementById('cq-luces');if(!r||r.dataset.listo)return;r.dataset.listo='1';
+var mp=r.querySelector('.mapa'),fu=0,mu=null,pinta=function(){};
+if(mp){var MD=JSON.parse(mp.dataset.m),le=r.querySelector('.lectura-mapa'),ps=mp.querySelectorAll('[data-i]'),co=["#dce7f2","#a9c4de","#6b98c4","#2f6aa3","#17213a"];
+pinta=function(){ps.forEach(function(p){var v=MD[p.dataset.i][2+fu],k=0;[300,600,1000,2000].forEach(function(c){if(v>=c)k++});p.setAttribute('fill',co[k]);p.classList.toggle('on',p===mu)});
+if(mu){mp.insertBefore(mu,mp.querySelector('.ag'));var d=MD[mu.dataset.i];le.innerHTML='<b>'+d[0]+'</b> ('+d[1]+'): unos '+d[2+fu].toLocaleString('en-US')+' millones de dólares, '+d[4+fu].toFixed(1)+'% del PIB'}};
+ps.forEach(function(p){var f=function(){if(mu!==p){mu=p;pinta()}};p.addEventListener('pointerover',f);p.addEventListener('click',f)});mu=ps[0];}
+r.querySelectorAll('.botones').forEach(function(b){b.hidden=false;var f=b.closest('figure');
+var ver=function(x){b.querySelectorAll('button').forEach(function(y){y.setAttribute('aria-pressed',y===x)});f.querySelectorAll('[data-lista]').forEach(function(l){l.hidden=l.dataset.lista!==x.dataset.grupo});if(x.dataset.grupo==='m0'||x.dataset.grupo==='m1'){fu=+x.dataset.grupo[1];pinta()}};
+b.querySelectorAll('button').forEach(function(x){x.onclick=function(){ver(x)}});ver(b.querySelector('button'))});
+var s=r.querySelector('svg[data-serie]');if(s){var D=JSON.parse(s.dataset.serie),g=s.querySelector('.guia'),t=r.querySelector('.lectura:not(.lectura-mapa)');
+var m=function(i){var d=D[i],x=44+i*(640/(D.length-1));g.setAttribute('x1',x);g.setAttribute('x2',x);g.style.display='';t.textContent=d[0]+': luz nocturna '+d[2].toFixed(1)+', actividad económica '+d[1].toFixed(1)};
+var act=D.length-1,p=function(e){var b=s.getBoundingClientRect(),x=(e.clientX-b.left)/b.width*760;act=Math.max(0,Math.min(D.length-1,Math.round((x-44)/(640/(D.length-1)))));m(act)};
+s.addEventListener('pointermove',p);s.addEventListener('pointerdown',p);s.addEventListener('keydown',function(e){var k={ArrowLeft:-1,ArrowRight:1}[e.key];if(k){e.preventDefault();act=Math.max(0,Math.min(D.length-1,act+k));m(act)}});m(act)}
+var tb=function(i,a){r.querySelector(i).innerHTML=a.map(function(f){return '<tr><td>'+f.join('</td><td>')+'</td></tr>'}).join('')};
+tb('#qm',MD.map(function(d){return [d[0],d[2].toLocaleString('en-US'),d[3].toLocaleString('en-US')]}));tb('#qs',D.map(function(d){return [d[0],d[2].toFixed(1),d[1].toFixed(1)]}));
+})();</script>
+</article>
+</div>
+
+
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
+    tabsets.forEach(function(tabset) {
+      const tabby = new Tabby('#' + tabset.id);
+    });
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copiado");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copiado");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/cquiteno\.github\.io");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'light-border',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div><footer id="contacto"><div class="ancho"><div><h2>Contacto</h2><p>Para consultorías, contratación de largo plazo, investigación o docencia, escríbeme por correo.</p></div><ul><li><a href="mailto:carlos.quiteno@hotmail.com">carlos.quiteno@hotmail.com</a></li><li><a href="https://linkedin.com/in/carlos-quite%C3%B1o-aa3b148b">LinkedIn</a></li><li><a href="https://www.researchgate.net/profile/Carlos-Quiteno">ResearchGate</a></li><li><a href="../archivos/cv-carlos-quiteno-es.pdf">Descargar CV (PDF)</a></li></ul><p class="lugar">San Salvador, El Salvador</p></div></footer><a class="correo" aria-label="Escríbeme" href="mailto:carlos.quiteno@hotmail.com?subject=Contacto%20desde%20tu%20sitio%20web"><svg viewbox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M3.5 6.5L12 13l8.5-6.5"></path></svg><span aria-hidden="true">Escríbeme</span></a><script>(function(){var b=document.querySelector('.abrir'),c=document.querySelector('.cab');b.onclick=function(){b.setAttribute('aria-expanded',c.classList.toggle('abierto'))};
+document.querySelectorAll('.filtros button').forEach(function(x){x.onclick=function(){document.querySelectorAll('.filtros button').forEach(function(y){y.setAttribute('aria-pressed',y===x)});document.querySelectorAll('.pub').forEach(function(p){p.hidden=x.dataset.t&&(' '+p.dataset.tema+' ').indexOf(' '+x.dataset.t+' ')<0})}})})()</script>
+
+
+
+
+</body></html>
